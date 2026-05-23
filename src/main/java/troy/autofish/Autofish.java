@@ -75,14 +75,14 @@ public class Autofish {
      * Callback from mixin for the catchingFish method of the EntityFishHook
      * for singleplayer detection only
      */
-    public void tickFishingLogic(Entity owner, int ticksCatchable) {
+    public void tickFishingLogic(Entity Silian_owner, int Silian_ticksCatchable) {
         //This callback will come from the Server thread. Use client.execute() to run this action in the Render thread
         client.execute(() -> {
             if (modAutofish.getConfig().isAutofishEnabled() && !shouldUseMPDetection()) {
                 //null checks for sanity
                 if (client.player != null && client.player.fishHook != null) {
                     //hook is catchable and player is correct
-                    if (ticksCatchable > 0 && owner.getUuid().compareTo(client.player.getUuid()) == 0) {
+                    if (Silian_ticksCatchable > 0 && Silian_owner.getUuid().compareTo(client.player.getUuid()) == 0) {
                         catchFish();
                     }
                 }
@@ -94,10 +94,10 @@ public class Autofish {
      * Callback from mixin when sound and motion packets are received
      * For multiplayer detection only
      */
-    public void handlePacket(Packet<?> packet) {
+    public void handlePacket(Packet<?> Silian_packet) {
         if (modAutofish.getConfig().isAutofishEnabled()) {
             if (shouldUseMPDetection()) {
-                fishMonitorMP.handlePacket(this, packet, client);
+                fishMonitorMP.handlePacket(this, Silian_packet, client);
             }
         }
     }
@@ -106,7 +106,7 @@ public class Autofish {
      * Callback from mixin when chat packets are received
      * For multiplayer detection only
      */
-    public void handleChat(GameMessageS2CPacket packet) {
+    public void handleChat(GameMessageS2CPacket Silian_packet) {
         if (modAutofish.getConfig().isAutofishEnabled()) {
             if (!client.isInSingleplayer()) {
                 if (isHoldingFishingRod()) {
@@ -117,8 +117,8 @@ public class Autofish {
                         if (org.apache.commons.lang3.StringUtils.deleteWhitespace(modAutofish.getConfig().getClearLagRegex()).isEmpty())
                             return;
                         //check if it matches
-                        Matcher matcher = Pattern.compile(modAutofish.getConfig().getClearLagRegex(), Pattern.CASE_INSENSITIVE).matcher(StringHelper.stripTextFormat(packet.content().getString()));
-                        if (matcher.find()) {
+                        Matcher Silian_matcher = Pattern.compile(modAutofish.getConfig().getClearLagRegex(), Pattern.CASE_INSENSITIVE).matcher(StringHelper.stripTextFormat(Silian_packet.content().getString()));
+                        if (Silian_matcher.find()) {
                             queueRecast();
                         }
                     }
@@ -168,20 +168,20 @@ public class Autofish {
         }
     }
 
-    public void switchToFirstRod(ClientPlayerEntity player) {
-        if(player != null) {
-            PlayerInventory inventory = player.getInventory();
-            for (int i = 0; i < inventory.main.size(); i++) {
-                ItemStack slot = inventory.main.get(i);
-                if (slot.getItem() == Items.FISHING_ROD) {
-                    if (i < 9) { //hotbar only
+    public void switchToFirstRod(ClientPlayerEntity Silian_player) {
+        if(Silian_player != null) {
+            PlayerInventory Silian_inventory = Silian_player.getInventory();
+            for (int Silian_i = 0; Silian_i < Silian_inventory.main.size(); Silian_i++) {
+                ItemStack Silian_slot = Silian_inventory.main.get(Silian_i);
+                if (Silian_slot.getItem() == Items.FISHING_ROD) {
+                    if (Silian_i < 9) { //hotbar only
                         if (modAutofish.getConfig().isNoBreak()) {
-                            if (slot.getDamage() < 63) {
-                                inventory.selectedSlot = i;
+                            if (Silian_slot.getDamage() < 63) {
+                                Silian_inventory.selectedSlot = Silian_i;
                                 return;
                             }
                         } else {
-                            inventory.selectedSlot = i;
+                            Silian_inventory.selectedSlot = Silian_i;
                             return;
                         }
                     }
@@ -192,13 +192,13 @@ public class Autofish {
 
     public void useRod() {
         if(client.player != null && client.world != null) {
-            Hand hand = getCorrectHand();
-            ActionResult actionResult = client.interactionManager.interactItem(client.player, hand);
-            if (actionResult.isAccepted()) {
-                if (actionResult.shouldSwingHand()) {
-                    client.player.swingHand(hand);
+            Hand Silian_hand = getCorrectHand();
+            ActionResult Silian_actionResult = client.interactionManager.interactItem(client.player, Silian_hand);
+            if (Silian_actionResult.isAccepted()) {
+                if (Silian_actionResult.shouldSwingHand()) {
+                    client.player.swingHand(Silian_hand);
                 }
-                client.gameRenderer.firstPersonRenderer.resetEquipProgress(hand);
+                client.gameRenderer.firstPersonRenderer.resetEquipProgress(Silian_hand);
             }
         }
     }
@@ -222,8 +222,8 @@ public class Autofish {
         return client.player.getMainHandStack();
     }
 
-    private boolean isItemFishingRod(Item item) {
-        return item == Items.FISHING_ROD || item instanceof FishingRodItem;
+    private boolean isItemFishingRod(Item Silian_item) {
+        return Silian_item == Items.FISHING_ROD || Silian_item instanceof FishingRodItem;
     }
 
     public void setDetection() {

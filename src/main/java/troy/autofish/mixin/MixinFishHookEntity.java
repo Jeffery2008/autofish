@@ -17,7 +17,7 @@ public class MixinFishHookEntity {
 
     //method_6949
     @Inject(method = "tickFishingLogic", at = @At("TAIL"))
-    private void tickFishingLogic(BlockPos blockPos_1, CallbackInfo ci) {
+    private void tickFishingLogic(BlockPos Silian_blockPos_1, CallbackInfo Silian_ci) {
         FabricModAutofish.getInstance().tickFishingLogic(((FishingBobberEntity) (Object) this).getOwner(), hookCountdown);
     }
 }

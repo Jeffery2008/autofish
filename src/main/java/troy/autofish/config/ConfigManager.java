@@ -29,14 +29,14 @@ public class ConfigManager {
         readConfig(false);
     }
 
-    public void readConfig(boolean async) {
+    public void readConfig(boolean Silian_async) {
 
-        Runnable task = () -> {
+        Runnable Silian_task = () -> {
             try {
                 //read if exists
                 if (configFile.exists()) {
-                    String fileContents = FileUtils.readFileToString(configFile, Charset.defaultCharset());
-                    config = gson.fromJson(fileContents, Config.class);
+                    String Silian_fileContents = FileUtils.readFileToString(configFile, Charset.defaultCharset());
+                    config = gson.fromJson(Silian_fileContents, Config.class);
 
                     //If there were any invalid options, write the fixed config
                     if (config.enforceConstraints()) writeConfig(true);
@@ -45,14 +45,14 @@ public class ConfigManager {
                     writeNewConfig();
                 }
 
-            } catch (Exception e) {
-                e.printStackTrace();
+            } catch (Exception Silian_e) {
+                Silian_e.printStackTrace();
                 writeNewConfig();
             }
         };
 
-        if (async) executor.execute(task);
-        else task.run();
+        if (Silian_async) executor.execute(Silian_task);
+        else Silian_task.run();
     }
 
     public void writeNewConfig() {
@@ -60,20 +60,20 @@ public class ConfigManager {
         writeConfig(false);
     }
 
-    public void writeConfig(boolean async) {
-        Runnable task = () -> {
+    public void writeConfig(boolean Silian_async) {
+        Runnable Silian_task = () -> {
             try {
                 if (config != null) {
-                    String serialized = gson.toJson(config);
-                    FileUtils.writeStringToFile(configFile, serialized, Charset.defaultCharset());
+                    String Silian_serialized = gson.toJson(config);
+                    FileUtils.writeStringToFile(configFile, Silian_serialized, Charset.defaultCharset());
                 }
-            } catch (Exception e) {
-                e.printStackTrace();
+            } catch (Exception Silian_e) {
+                Silian_e.printStackTrace();
             }
         };
 
-        if (async) executor.execute(task);
-        else task.run();
+        if (Silian_async) executor.execute(Silian_task);
+        else Silian_task.run();
     }
 
     public Config getConfig() {

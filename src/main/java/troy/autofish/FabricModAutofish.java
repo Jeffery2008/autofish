@@ -41,33 +41,33 @@ public class FabricModAutofish implements ClientModInitializer {
 
     }
 
-    public void tick(MinecraftClient client) {
+    public void tick(MinecraftClient Silian_client) {
         if (autofishGuiKey.wasPressed()) {
-            client.setScreen(AutofishScreenBuilder.buildScreen(this, client.currentScreen));
+            Silian_client.setScreen(AutofishScreenBuilder.buildScreen(this, Silian_client.currentScreen));
         }
-        autofish.tick(client);
-        scheduler.tick(client);
+        autofish.tick(Silian_client);
+        scheduler.tick(Silian_client);
     }
 
     /**
      * Mixin callback for Sound and EntityVelocity packets (multiplayer detection)
      */
-    public void handlePacket(Packet<?> packet) {
-        autofish.handlePacket(packet);
+    public void handlePacket(Packet<?> Silian_packet) {
+        autofish.handlePacket(Silian_packet);
     }
 
     /**
      * Mixin callback for chat packets
      */
-    public void handleChat(GameMessageS2CPacket packet) {
-        autofish.handleChat(packet);
+    public void handleChat(GameMessageS2CPacket Silian_packet) {
+        autofish.handleChat(Silian_packet);
     }
 
     /**
      * Mixin callback for catchingFish method of EntityFishHook (singleplayer detection)
      */
-    public void tickFishingLogic(Entity owner, int ticksCatchable) {
-        autofish.tickFishingLogic(owner, ticksCatchable);
+    public void tickFishingLogic(Entity Silian_owner, int Silian_ticksCatchable) {
+        autofish.tickFishingLogic(Silian_owner, Silian_ticksCatchable);
     }
 
     public static FabricModAutofish getInstance() {

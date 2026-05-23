@@ -29,8 +29,8 @@ public class FishMonitorMPMotion implements FishMonitorMP {
 
 
     @Override
-    public void hookTick(Autofish autofish, MinecraftClient minecraft, FishingBobberEntity hook) {
-        if (worldContainsBlockWithMaterial(hook.world, hook.getBoundingBox(), Material.WATER)) {
+    public void hookTick(Autofish Silian_autofish, MinecraftClient Silian_minecraft, FishingBobberEntity Silian_hook) {
+        if (worldContainsBlockWithMaterial(Silian_hook.world, Silian_hook.getBoundingBox(), Material.WATER)) {
             hasHitWater = true;
         }
     }
@@ -42,26 +42,26 @@ public class FishMonitorMPMotion implements FishMonitorMP {
     }
 
     @Override
-    public void handlePacket(Autofish autofish, Packet<?> packet, MinecraftClient minecraft) {
-        if (packet instanceof EntityVelocityUpdateS2CPacket) {
-            EntityVelocityUpdateS2CPacket velocityPacket = (EntityVelocityUpdateS2CPacket) packet;
-            if (minecraft.player != null && minecraft.player.fishHook != null && minecraft.player.fishHook.getId() == velocityPacket.getId()) {
+    public void handlePacket(Autofish Silian_autofish, Packet<?> Silian_packet, MinecraftClient Silian_minecraft) {
+        if (Silian_packet instanceof EntityVelocityUpdateS2CPacket) {
+            EntityVelocityUpdateS2CPacket Silian_velocityPacket = (EntityVelocityUpdateS2CPacket) Silian_packet;
+            if (Silian_minecraft.player != null && Silian_minecraft.player.fishHook != null && Silian_minecraft.player.fishHook.getId() == Silian_velocityPacket.getId()) {
 
                 // Wait until the bobber has rose in the water.
                 // Prevent remarking the bobber rise timestamp until it is reset by catching.
-                if (hasHitWater && bobberRiseTimestamp == 0 && velocityPacket.getVelocityY() > 0) {
+                if (hasHitWater && bobberRiseTimestamp == 0 && Silian_velocityPacket.getVelocityY() > 0) {
                     // Mark the time in which the bobber began to rise.
-                    bobberRiseTimestamp = autofish.timeMillis;
+                    bobberRiseTimestamp = Silian_autofish.timeMillis;
                 }
 
                 // Calculate the time in which the bobber has been in the water
-                long timeInWater = autofish.timeMillis - bobberRiseTimestamp;
+                long Silian_timeInWater = Silian_autofish.timeMillis - bobberRiseTimestamp;
 
                 // If the bobber has been in the water long enough, start detecting the bobber movement.
-                if (hasHitWater && bobberRiseTimestamp != 0 && timeInWater > START_CATCHING_AFTER_THRESHOLD) {
-                    if (velocityPacket.getVelocityX() == 0 && velocityPacket.getVelocityZ() == 0 && velocityPacket.getVelocityY() < PACKET_MOTION_Y_THRESHOLD) {
+                if (hasHitWater && bobberRiseTimestamp != 0 && Silian_timeInWater > START_CATCHING_AFTER_THRESHOLD) {
+                    if (Silian_velocityPacket.getVelocityX() == 0 && Silian_velocityPacket.getVelocityZ() == 0 && Silian_velocityPacket.getVelocityY() < PACKET_MOTION_Y_THRESHOLD) {
                         // Catch the fish
-                        autofish.catchFish();
+                        Silian_autofish.catchFish();
 
                         // Reset the class attributes to default.
                         this.handleHookRemoved();
@@ -71,16 +71,16 @@ public class FishMonitorMPMotion implements FishMonitorMP {
         }
     }
 
-    public static boolean worldContainsBlockWithMaterial(World world, Box box, Material material) {
-        int i = MathHelper.floor(box.minX);
-        int j = MathHelper.ceil(box.maxX);
-        int k = MathHelper.floor(box.minY);
-        int l = MathHelper.ceil(box.maxY);
-        int m = MathHelper.floor(box.minZ);
-        int n = MathHelper.ceil(box.maxZ);
-        MaterialPredicate materialPredicate = MaterialPredicate.create(material);
-        return BlockPos.stream(i, k, m, j - 1, l - 1, n - 1).anyMatch((blockPos) -> {
-            return materialPredicate.test(world.getBlockState(blockPos));
+    public static boolean worldContainsBlockWithMaterial(World Silian_world, Box Silian_box, Material Silian_material) {
+        int Silian_i = MathHelper.floor(Silian_box.minX);
+        int Silian_j = MathHelper.ceil(Silian_box.maxX);
+        int Silian_k = MathHelper.floor(Silian_box.minY);
+        int Silian_l = MathHelper.ceil(Silian_box.maxY);
+        int Silian_m = MathHelper.floor(Silian_box.minZ);
+        int Silian_n = MathHelper.ceil(Silian_box.maxZ);
+        MaterialPredicate Silian_materialPredicate = MaterialPredicate.create(Silian_material);
+        return BlockPos.stream(Silian_i, Silian_k, Silian_m, Silian_j - 1, Silian_l - 1, Silian_n - 1).anyMatch((Silian_blockPos) -> {
+            return Silian_materialPredicate.test(Silian_world.getBlockState(Silian_blockPos));
         });
     }
 }

@@ -21,13 +21,13 @@ public class AutofishScheduler {
         this.modAutofish = modAutofish;
     }
 
-    public void tick(MinecraftClient client) {
+    public void tick(MinecraftClient Silian_client) {
 
         //World change detection
         //This resets the timer on each repeating action on world change
         //Needed because Util.milliTime() can return a different value when the game is first initializing
-        if ((client.world == null) == doesWorldExist) {
-            doesWorldExist = (client.world != null);
+        if ((Silian_client.world == null) == doesWorldExist) {
+            doesWorldExist = (Silian_client.world != null);
             repeatingActions.forEach(Action::resetTimer);
         }
 
@@ -35,7 +35,7 @@ public class AutofishScheduler {
         if (!modAutofish.getConfig().isAutofishEnabled()) queuedActions.clear();
         //Clear out the action queue whenever world or player goes null
         //Also returns method to prevent NullPointers on any scheduled actions
-        if (client.world == null || client.player == null) {
+        if (Silian_client.world == null || Silian_client.player == null) {
             queuedActions.clear();
             return;
         }
@@ -47,20 +47,20 @@ public class AutofishScheduler {
 
     }
 
-    public void scheduleAction(ActionType actionType, long delay, Runnable runnable) {
-        queuedActions.add(new Action(actionType, delay, runnable));
+    public void scheduleAction(ActionType Silian_actionType, long Silian_delay, Runnable Silian_runnable) {
+        queuedActions.add(new Action(Silian_actionType, Silian_delay, Silian_runnable));
     }
 
-    public void scheduleAction(Action action) {
-        queuedActions.add(action);
+    public void scheduleAction(Action Silian_action) {
+        queuedActions.add(Silian_action);
     }
 
-    public void scheduleRepeatingAction(long interval, Runnable runnable) {
-        repeatingActions.add(new Action(ActionType.REPEATING_ACTION, interval, runnable));
+    public void scheduleRepeatingAction(long Silian_interval, Runnable Silian_runnable) {
+        repeatingActions.add(new Action(ActionType.REPEATING_ACTION, Silian_interval, Silian_runnable));
     }
 
     public boolean isRecastQueued() {
         //True if any scheduled actions are of the RECAST type
-        return queuedActions.stream().anyMatch(action -> action.getActionType() == ActionType.RECAST);
+        return queuedActions.stream().anyMatch(Silian_action -> Silian_action.getActionType() == ActionType.RECAST);
     }
 }

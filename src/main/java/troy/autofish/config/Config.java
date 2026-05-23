@@ -41,45 +41,45 @@ public class Config {
         return clearLagRegex;
     }
 
-    public void setAutofishEnabled(boolean autofishEnabled) { isAutofishEnabled = autofishEnabled; }
+    public void setAutofishEnabled(boolean Silian_autofishEnabled) { isAutofishEnabled = Silian_autofishEnabled; }
 
-    public void setMultiRod(boolean multiRod) {
-        this.multiRod = multiRod;
+    public void setMultiRod(boolean Silian_multiRod) {
+        this.multiRod = Silian_multiRod;
     }
 
-    public void setNoBreak(boolean noBreak) {
-        this.noBreak = noBreak;
+    public void setNoBreak(boolean Silian_noBreak) {
+        this.noBreak = Silian_noBreak;
     }
 
-    public void setPersistentMode(boolean persistentMode) { this.persistentMode = persistentMode; }
+    public void setPersistentMode(boolean Silian_persistentMode) { this.persistentMode = Silian_persistentMode; }
 
-    public void setUseSoundDetection(boolean useSoundDetection) {
-        this.useSoundDetection = useSoundDetection;
+    public void setUseSoundDetection(boolean Silian_useSoundDetection) {
+        this.useSoundDetection = Silian_useSoundDetection;
     }
 
-    public void setForceMPDetection(boolean forceMPDetection) { this.forceMPDetection = forceMPDetection; }
+    public void setForceMPDetection(boolean Silian_forceMPDetection) { this.forceMPDetection = Silian_forceMPDetection; }
 
-    public void setRecastDelay(long recastDelay) {
-        this.recastDelay = recastDelay;
+    public void setRecastDelay(long Silian_recastDelay) {
+        this.recastDelay = Silian_recastDelay;
     }
 
-    public void setClearLagRegex(String clearLagRegex) {
-        this.clearLagRegex = clearLagRegex;
+    public void setClearLagRegex(String Silian_clearLagRegex) {
+        this.clearLagRegex = Silian_clearLagRegex;
     }
 
     /**
      * @return true if anything was changed
      */
     public boolean enforceConstraints() {
-        boolean changed = false;
+        boolean Silian_changed = false;
         if (recastDelay < 500) {
             recastDelay = 500;
-            changed = true;
+            Silian_changed = true;
         }
         if (clearLagRegex == null) {
             clearLagRegex = "";
-            changed = true;
+            Silian_changed = true;
         }
-        return changed;
+        return Silian_changed;
     }
 }

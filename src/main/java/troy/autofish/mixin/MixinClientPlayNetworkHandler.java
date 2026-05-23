@@ -18,18 +18,18 @@ public class MixinClientPlayNetworkHandler {
     @Shadow private MinecraftClient client;
 
     @Inject(method = "onPlaySound", at = @At("HEAD"))
-    public void onPlaySound(PlaySoundS2CPacket playSoundS2CPacket_1, CallbackInfo ci) {
-        if (client.isOnThread()) FabricModAutofish.getInstance().handlePacket(playSoundS2CPacket_1);
+    public void onPlaySound(PlaySoundS2CPacket Silian_playSoundS2CPacket_1, CallbackInfo Silian_ci) {
+        if (client.isOnThread()) FabricModAutofish.getInstance().handlePacket(Silian_playSoundS2CPacket_1);
     }
 
     @Inject(method = "onEntityVelocityUpdate", at = @At("HEAD"))
-    public void onVelocityUpdate(EntityVelocityUpdateS2CPacket entityVelocityUpdateS2CPacket_1, CallbackInfo ci) {
-        if (client.isOnThread()) FabricModAutofish.getInstance().handlePacket(entityVelocityUpdateS2CPacket_1);
+    public void onVelocityUpdate(EntityVelocityUpdateS2CPacket Silian_entityVelocityUpdateS2CPacket_1, CallbackInfo Silian_ci) {
+        if (client.isOnThread()) FabricModAutofish.getInstance().handlePacket(Silian_entityVelocityUpdateS2CPacket_1);
     }
 
     @Inject(method = "onGameMessage", at = @At("HEAD"))
-    public void onChatMessage(GameMessageS2CPacket chatMessageS2CPacket_1, CallbackInfo ci) {
-        if (client.isOnThread()) FabricModAutofish.getInstance().handleChat(chatMessageS2CPacket_1);
+    public void onChatMessage(GameMessageS2CPacket Silian_chatMessageS2CPacket_1, CallbackInfo Silian_ci) {
+        if (client.isOnThread()) FabricModAutofish.getInstance().handleChat(Silian_chatMessageS2CPacket_1);
     }
 
 }

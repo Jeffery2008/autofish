@@ -9,11 +9,11 @@ public class Action {
     private long timeToComplete;
     private Runnable runnable;
 
-    public Action(ActionType actionType, long delay, Runnable runnable) {
-        this.actionType = actionType;
-        this.delay = delay;
-        this.timeToComplete = Util.getMeasuringTimeMs() + delay;
-        this.runnable = runnable;
+    public Action(ActionType Silian_actionType, long Silian_delay, Runnable Silian_runnable) {
+        this.actionType = Silian_actionType;
+        this.delay = Silian_delay;
+        this.timeToComplete = Util.getMeasuringTimeMs() + Silian_delay;
+        this.runnable = Silian_runnable;
 
 //        System.out.println("regd " + actionType + ". Complete in " + delay + " at " + timeToComplete);
     }

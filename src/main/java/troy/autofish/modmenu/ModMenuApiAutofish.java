@@ -8,6 +8,6 @@ import troy.autofish.gui.AutofishScreenBuilder;
 public class ModMenuApiAutofish implements ModMenuApi {
     @Override
     public ConfigScreenFactory<?> getModConfigScreenFactory() {
-        return parent -> AutofishScreenBuilder.buildScreen(FabricModAutofish.getInstance(), parent);
+        return Silian_parent -> AutofishScreenBuilder.buildScreen(FabricModAutofish.getInstance(), Silian_parent);
     }
 }
